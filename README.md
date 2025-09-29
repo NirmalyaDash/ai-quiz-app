@@ -1,70 +1,119 @@
-# Getting Started with Create React App
+1. Project Setup & Demo
+Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Clone the repository:
 
-## Available Scripts
+git clone https://github.com/NirmalyaDash/ai-quiz-app.git
 
-In the project directory, you can run:
 
-### `npm start`
+Navigate to the project folder:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+cd ai-quiz-app
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+Install dependencies:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+npm install
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Run locally:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+npm start
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+Open in browser at http://localhost:3000
+.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Mobile
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+iOS: Open project in Xcode and run on simulator/device.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Android: Run ./gradlew assembleDebug or launch via Android Studio.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Demo:
+Provide a screen recording (mobile) or hosted link (web) here.
 
-## Learn More
+2. Problem Understanding
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This project aims to create an interactive quiz app powered by AI, where users can select a topic, answer multiple-choice questions, and receive custom feedback.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Assumptions:
 
-### Code Splitting
+The app fetches 5 questions per topic from OpenTDB (simulated AI-generated content).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Each question has 4 options with only one correct answer.
 
-### Analyzing the Bundle Size
+Users are encouraged to answer quickly via a countdown timer.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. AI Prompts & Iterations
 
-### Making a Progressive Web App
+Initial prompt:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Generate 5 multiple-choice questions on [Wellness,Technology,Science,History] with options and indicate the correct answer.
 
-### Advanced Configuration
+Issues faced:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Malformed responses from API sometimes returned strings instead of arrays.
 
-### Deployment
+Need to decode HTML entities for display.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Refined prompt & solution:
 
-### `npm run build` fails to minify
+Ensure API returns JSON with question, options array, and correctIndex.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Shuffle options for each question before displaying.
+
+4. Architecture & Code Structure
+
+App.jsx – Main navigation between Topic Selection, Quiz, and Feedback screens.
+
+screens/TopicSelection.jsx – Select topic and fetch AI-generated questions.
+
+screens/QuizScreen.jsx – Display questions with navigation, progress bar, and countdown timer.
+
+components/QuestionCard.jsx – Reusable component for question display.
+
+components/Timer.jsx – Countdown timer with color-coded progress bar.
+
+screens/FeedbackScreen.jsx – Displays user score and custom feedback.
+
+services/aiService.jsx – Handles API calls to fetch questions.
+
+State Management:
+
+React useState for local state (current question, selected answers, score).
+
+Props passed to reusable components for modularity.
+
+5. Screenshots / Screen Recording
+
+
+6. Known Issues / Improvements
+
+Current limitations:
+
+Questions per topic are fixed at 5.
+
+No local storage for saving progress.
+
+Timer is fixed at 30 seconds per question (could be configurable).
+
+Potential improvements:
+
+Add user authentication and high-score tracking.
+
+Store user progress in localStorage or backend.
+
+Add animations, hints, or sound effects for better gamification.
+
+Make it fully mobile responsive and accessible.
+
+7. Bonus Work
+
+Dark mode support with smooth transitions.
+
+Countdown timer with dynamic progress bar (green → yellow → red).
+
+Fade animations between questions using CSSTransition.
+
+Polished UI/UX with responsive layouts and progress indicators.
